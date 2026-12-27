@@ -1,3 +1,8 @@
+plugins {
+    alias(libs.plugins.licenser) apply false
+    alias(libs.plugins.blossom) apply false
+}
+
 subprojects {
     apply plugin: 'java'
     apply plugin: 'dev.yumi.gradle.licenser'
