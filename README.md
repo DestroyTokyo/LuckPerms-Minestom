@@ -51,13 +51,13 @@ dependencies {
 ```java
 Path directory = Path.of("luckperms");
 LuckPerms luckPerms = LuckPermsMinestom.builder(directory)
-        .commandRegistry(CommandRegistry.minestom()) // enables registration of LuckPerms commands
-        .contextProvider(new DummyContextProvider()) // provide additional custom contexts
-        .configurationAdapter(plugin -> new MultiConfigurationAdapter(plugin, // define the configuration
-                new EnvironmentVariableConfigAdapter(plugin), // use MultiConfigurationAdapter to load from multiple sources, in order
+        .commandRegistry(CommandRegistry.minestom())
+        .configurationAdapter(plugin -> new MultiConfigurationAdapter(
+                plugin,
+                new EnvironmentVariableConfigAdapter(plugin),
                 new HoconConfigurationAdapter(plugin)
-        )).permissionSuggestions("test.permission", "test.other") // add permission suggestions for commands and the web editor
-        .dependencyManager(true) // automatically download and classload dependencies
+        ))
+        .permissionSuggestions("test.permission", "test.other")
         .enable();
 ```
 
