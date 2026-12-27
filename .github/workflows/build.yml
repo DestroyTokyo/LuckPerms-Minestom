@@ -31,6 +31,6 @@ jobs:
         with:
           name: LuckPermsBuild
           path: |
-            minestom/build/libs/luckperms-minestom-v*.jar
+            minestom/build/libs/luckperms-minestom-*.jar
             minestom/build/libs/luckperms-minestom-*-javadoc.jar
           if-no-files-found: error

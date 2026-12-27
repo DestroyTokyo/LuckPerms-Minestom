@@ -42,7 +42,7 @@ jobs:
             ```txt
             ${{ steps.date.outputs.timestamp }}
           files: |
-            minestom/build/libs/luckperms-minestom-v.jar
-            minestom/build/libs/luckperms-minestom--javadoc.jar
+            minestom/build/libs/luckperms-minestom-*.jar
+            minestom/build/libs/luckperms-minestom-*-javadoc.jar
           prerelease: true
           token: ${{ secrets.GITHUB_TOKEN }}
