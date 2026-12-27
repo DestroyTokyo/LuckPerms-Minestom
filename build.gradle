@@ -15,6 +15,12 @@ subprojects {
         options.release = 25
     }
 
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(25)
+        }
+    }
+
     jar {
         from '../LICENSE.txt'
     }

@@ -69,7 +69,19 @@ public interface Platform {
      * Represents a type of platform which LuckPerms can run on.
      */
     enum Type {
-        MINESTOM("Minestom");
+        MINESTOM("Minestom"),
+
+        // NO WAAAAAAAAY THAT'S NOT USEEED
+        BUKKIT("Bukkit"),
+        BUNGEECORD("BungeeCord"),
+        SPONGE("Sponge"),
+        NUKKIT("Nukkit"),
+        VELOCITY("Velocity"),
+        FABRIC("Fabric"),
+        NEOFORGE("NeoForge"),
+        FORGE("Forge"),
+        STANDALONE("Standalone"),
+        HYTALE("Hytale");
 
         private final String friendlyName;
 

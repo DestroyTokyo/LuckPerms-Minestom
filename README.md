@@ -27,6 +27,8 @@ Java 25 JDK
 ```
 
 ```sh
+./gradlew applyLicenses
+
 ./gradlew build
 ```
 

@@ -11,6 +11,9 @@ repositories {
 dependencies {
     def minestom = "net.minestom:minestom:2026.07.22-26.2"
 
+    compileOnly 'org.slf4j:slf4j-api:2.0.17'
+    compileOnly 'org.checkerframework:checker-qual:3.42.0'
+
     api(project(":common")) {
         exclude group: "org.spongepowered", module: "configurate-yaml"
         exclude group: "org.spongepowered", module: "configurate-gson"
