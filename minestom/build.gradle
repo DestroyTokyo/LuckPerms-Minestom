@@ -1,5 +1,9 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
+base {
+    archivesName = 'luckperms-minestom'
+}
+
 plugins {
     id("java-library")
     alias(libs.plugins.shadow)
