@@ -46,7 +46,7 @@ compileJava {
 
 shadowJar {
     archiveClassifier.set("")
-    archiveVersion.set("v" + project.version)
+    archiveVersion.set(project.version.toString())
     dependencies {
         exclude(dependency("net.minestom:minestom:.*"))
         exclude(dependency("org.slf4j:.*"))
