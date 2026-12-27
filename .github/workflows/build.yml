@@ -1,33 +1,36 @@
 name: Build
 
 on:
-  #push.branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      -   name: Checkout repository
-          uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
-      -   name: Setup Java
-          uses: actions/setup-java@v4
-          with:
-            java-version: '25'
-            distribution: 'temurin'
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '25'
+          distribution: 'temurin'
 
-      -   name: Setup Gradle
-          uses: gradle/actions/setup-gradle@v3
-          with:
-            gradle-version: '9.6.1'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.6.1'
 
-      -   name: Build
-          run: gradle build
+      - name: Build
+        run: gradle build :minestom:shadowJar :minestom:javadocJar
 
-      -   name: Upload
-          uses: actions/upload-artifact@v4
-          with:
-            name: LuckPermsBuild
-            path: build/*.jar
-            if-no-files-found: error
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: LuckPermsBuild
+          path: |
+            minestom/build/libs/luckperms-minestom-v*.jar
+            minestom/build/libs/luckperms-minestom-*-javadoc.jar
+          if-no-files-found: error

@@ -1,7 +1,8 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
 plugins {
-    id "java-library"
+    id("java-library")
+    alias(libs.plugins.shadow)
 }
 
 repositories {
@@ -23,14 +24,32 @@ dependencies {
     compileOnly minestom
 }
 
-tasks.register('processSource', Sync) {
+def processSource = tasks.register('processSource', Sync) {
     from sourceSets.main.java
     filter(ReplaceTokens, tokens: [VERSION: project.ext.fullVersion])
     into layout.buildDirectory.dir("src")
 }
 
 compileJava {
-    source = processSource.outputs
+    source = processSource.map { it.outputs.files }
+}
+
+tasks.register("javadocJar", Jar) {
+    archiveClassifier.set("javadoc")
+    from javadoc
+}
+
+tasks.named("build") {
+    dependsOn tasks.named("shadowJar"), tasks.named("javadocJar")
+}
+
+shadowJar {
+    archiveClassifier.set("")
+    archiveVersion.set("v" + project.version)
+    dependencies {
+        exclude(dependency("net.minestom:minestom:.*"))
+        exclude(dependency("org.slf4j:.*"))
+    }
 }
 
 java {
