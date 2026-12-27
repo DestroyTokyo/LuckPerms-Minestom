@@ -1,32 +1,13 @@
-plugins {
-    alias(libs.plugins.licenser) apply false
-    alias(libs.plugins.loom) apply false
-}
-
-import org.gradle.api.tasks.testing.logging.TestExceptionFormat
-import org.gradle.api.tasks.testing.logging.TestLogEvent
-
 subprojects {
     apply plugin: 'java'
-    apply plugin: 'maven-publish'
     apply plugin: 'dev.yumi.gradle.licenser'
 
-    group = 'me.lucko.luckperms'
+    group = 'delta.cion.luckperms'
     version = '5.5-SNAPSHOT'
 
     tasks.withType(JavaCompile).configureEach {
         options.encoding = 'UTF-8'
-        options.release = 11
-    }
-
-    tasks.withType(Test).configureEach {
-        testLogging {
-            events = [TestLogEvent.PASSED, TestLogEvent.FAILED, TestLogEvent.SKIPPED]
-            exceptionFormat = TestExceptionFormat.FULL
-            showExceptions = true
-            showCauses = true
-            showStackTraces = true
-        }
+        options.release = 25
     }
 
     jar {
@@ -34,11 +15,12 @@ subprojects {
     }
 
     def determinePatchVersion = {
-        def tagInfo = providers.exec {
+        def out = providers.exec {
             commandLine 'git', 'describe', '--tags'
+            ignoreExitValue = true
         }.standardOutput.asText.get().trim()
-
-        return tagInfo.contains('-') ? tagInfo.split('-')[1] : 0
+        if (out.isEmpty() || !out.contains('-')) return 0
+        return out.split('-')[1]
     }
 
     project.ext.majorVersion = '5'
@@ -49,20 +31,11 @@ subprojects {
 
     license {
         rule(rootProject.file("HEADER.txt"))
+        include '**/*.java'
         exclude '*.xml'
     }
 
     repositories {
-        // Fix issue with lwjgl-freetype not being found on macOS / ForgeGradle issue
-        //
-        // Could not resolve all files for configuration ':_compileJava_1'.
-        // Could not find lwjgl-freetype-3.3.3-natives-macos-patch.jar (org.lwjgl:lwjgl-freetype:3.3.3).
-        maven {
-            url "https://libraries.minecraft.net"
-            content {
-                includeModule("org.lwjgl", "lwjgl-freetype")
-            }
-        }
         mavenCentral()
         maven { url 'https://repo.lucko.me/' }
         maven { url 'https://libraries.minecraft.net/' }
