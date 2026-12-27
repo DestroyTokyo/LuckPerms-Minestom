@@ -14,18 +14,3 @@ dependencies {
     api 'org.jspecify:jspecify:1.0.0'
     compileOnlyApi 'org.jetbrains:annotations:26.1.0'
 }
-
-java {
-    withJavadocJar()
-}
-
-javadoc {
-    title = 'LuckPerms API (v' + project.ext.apiVersion + ')'
-    options.overview = 'javadoc/overview.html'
-    options.encoding = 'UTF-8'
-    options.charSet = 'UTF-8'
-    options.links(
-            'https://jspecify.dev/docs/api/',
-    )
-    options.addStringOption('Xdoclint:none', '-quiet')
-}

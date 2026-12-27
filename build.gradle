@@ -22,7 +22,7 @@ subprojects {
     }
 
     jar {
-        from '../LICENSE.txt'
+        from rootProject.file('LICENSE.txt')
     }
 
     def determinePatchVersion = {

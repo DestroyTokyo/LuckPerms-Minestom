@@ -1,12 +1,12 @@
 import org.apache.tools.ant.filters.ReplaceTokens
 
-base {
-    archivesName = 'luckperms-minestom'
-}
-
 plugins {
     id("java-library")
     alias(libs.plugins.shadow)
+}
+
+base {
+    archivesName = 'luckperms-minestom'
 }
 
 repositories {
@@ -16,16 +16,22 @@ repositories {
 dependencies {
     def minestom = "net.minestom:minestom:2026.07.22-26.2"
 
+    compileOnly minestom
     compileOnly 'org.slf4j:slf4j-api:2.0.17'
     compileOnly 'org.checkerframework:checker-qual:3.42.0'
 
-    api(project(":common")) {
-        exclude group: "org.spongepowered", module: "configurate-yaml"
-        exclude group: "org.spongepowered", module: "configurate-gson"
-        exclude group: "org.spongepowered", module: "configurate-hocon"
-        exclude group: "me.lucko.configurate", module: "configurate-toml"
-    }
-    compileOnly minestom
+    api(project(":common"))
+
+    implementation 'com.zaxxer:HikariCP:6.3.0'
+    implementation 'com.h2database:h2:2.1.214'
+    implementation 'org.postgresql:postgresql:42.7.6'
+    implementation 'org.mariadb.jdbc:mariadb-java-client:3.5.3'
+    implementation 'redis.clients:jedis:5.2.0'
+    implementation 'org.yaml:snakeyaml:1.33'
+    implementation 'io.nats:jnats:2.21.1'
+    implementation 'com.rabbitmq:amqp-client:5.25.0'
+    implementation 'org.mongodb:mongodb-driver-legacy:5.5.0'
+    implementation 'net.luckperms:rest-api-java-client:0.1'
 }
 
 def processSource = tasks.register('processSource', Sync) {
@@ -36,15 +42,6 @@ def processSource = tasks.register('processSource', Sync) {
 
 compileJava {
     source = processSource.map { it.outputs.files }
-}
-
-tasks.register("javadocJar", Jar) {
-    archiveClassifier.set("javadoc")
-    from javadoc
-}
-
-tasks.named("build") {
-    dependsOn tasks.named("shadowJar"), tasks.named("javadocJar")
 }
 
 shadowJar {
@@ -58,4 +55,8 @@ shadowJar {
 
 java {
     withJavadocJar()
+}
+
+tasks.named("build") {
+    dependsOn tasks.named("shadowJar")
 }
