@@ -27,6 +27,7 @@ Java 25 JDK
 ```
 
 ```sh
+# Only if u modify source files
 ./gradlew applyLicenses
 
 ./gradlew build
