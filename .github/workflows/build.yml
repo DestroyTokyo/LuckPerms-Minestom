@@ -26,11 +26,12 @@ jobs:
       - name: Build
         run: gradle build :minestom:shadowJar :minestom:javadocJar
 
+      - name: List libs
+        run: ls -la minestom/build/libs/
+
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: LuckPermsBuild
-          path: |
-            minestom/build/libs/luckperms-minestom-v*.jar
-            minestom/build/libs/luckperms-minestom-*-javadoc.jar
+          path: minestom/build/libs/*.jar
           if-no-files-found: error
