@@ -56,7 +56,7 @@ public class TokyoPlayer extends Player {
 
 ```
 
-## Connect in into Main Class
+## Connect it into Main Class
 
 ```java
 // Ur cool project ...
